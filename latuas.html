@@ -1,0 +1,132 @@
+<form name="form">
+    <script>
+        function proses()
+        {
+            merk = document.form.merk.value;
+            hardisk1 = document.form.hardisk1.checked;
+            hardisk2 = document.form.hardisk2.checked;
+            hardisk3 = document.form.hardisk3.checked;
+
+            harga = 0;
+            if(merk=="1") 
+            {
+                if(hardisk1) harga+=5000000;
+                if(hardisk2) harga+=6000000;
+                if(hardisk3) harga+=7000000;
+            }
+            if(merk=="2")
+            {
+                if(hardisk1) harga+=4000000;
+                if(hardisk2) harga+=5000000;
+                if(hardisk3) harga+=6000000;
+            }
+            if(merk=="3")
+            {
+                if(hardisk1) harga+=6000000;
+                if(hardisk2) harga+=7000000;
+                if(hardisk3) harga+=9000000;
+            }
+            document.form.harga.value=harga;
+
+            pembayaran = document.form.pembayaran.value;
+            diskon = 0;
+            if(pembayaran=="1")
+            {
+                diskon = 0.1 * harga;
+                bayar = harga - diskon;
+            }
+            else
+            {
+                diskon = 0.2 * harga;
+                bayar = harga + diskon;
+            }
+            document.form.diskon.value = diskon;
+            document.form.bayar.value = bayar;
+            pilihbonus = document.form.pilihbonus.value;
+            if(pilihbonus=="1") bonus = "Memory 32 GB";
+            if(pilihbonus=="2") bonus = "Flashdisk 64 GB";
+            if(pilihbonus=="3") bonus = "SSD External 500 GB";
+            document.form.bonus.value = bonus;
+            tambahan = "-";
+
+            if (bayar > 10000000) tambahan = "Monitor 29 Inc Flat";
+            document.form.tambahan.value = tambahan;
+        }
+    </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="w3.css">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+    <center>
+    <div class="w3-container w3-gray">
+        <div class="w3-panel w3-red">
+        <h1>Penjualan Laptop</h1>
+        </div>
+
+        <div class="w3-panel w3-cyan">
+        <table>
+            <tr>
+                <td><label>Merk:</label>
+                <td><select class="w3-select" name="merk">
+                    <option value="" disabled selected>Choose your option</option>
+                    <option value="1">Acer</option>
+                    <option value="2">Lenovo</option>
+                    <option value="3">HP</option>
+                </select></td></td>
+            </tr>
+            <tr>
+                <td><label>Hardisk:</label>
+                <td><input class="w3-check" type="checkbox" name="hardisk1">
+                    <label>1 TB</label>
+                <input class="w3-check" type="checkbox" name="hardisk2">
+                    <label>2 TB</label>
+                <input class="w3-check" type="checkbox" name="hardisk3">
+                    <label>3 TB</label></td>
+                </td>
+            </tr>
+            <tr>
+                <td><label>Total Harga:</label>
+                <td><input class="w3-input" type="text" name="harga" size="10"></td></td>
+            </tr>
+            <tr>
+                <td><label>Pembayaran:</label>
+                <td><input class="w3-radio" type="radio" name="pembayaran" value="1">
+                <label>Cash</label>
+                <input class="w3-radio" type="radio" name="pembayaran" value="2">
+                <label>Kredit</label></td>
+            </tr>
+            <tr>
+                <td><label>Diskon Tambahan:</label>
+                <td><input class="w3-input" type="text" name="diskon" size="10"></td></td>
+            </tr>
+            <tr>
+                <td><label>Bayar:</label>
+                <td><input class="w3-input" type="text" name="bayar" size="10"></td></td>
+            </tr>
+            <tr>
+                <td><label>Pilih Bonus:</label>
+                <td><input class="w3-radio" type="radio" name="pilihbonus" value="1">
+                <label>Memory 32 GB</label>
+                <input class="w3-radio" type="radio" name="pilihbonus" value="2">
+                <label>Flashdisk 64 GB</label>
+                <input class="w3-radio" type="radio" name="pilihbonus" value="3">
+                <label>SSD External 500 GB</label></td>
+            </tr>
+            <tr>
+                <td><label>Bonus:</label>
+                <td><input class="w3-input" type="text" name="bonus" size="10"></td></td>
+            </tr>
+            <tr>
+                <td><label>Bonus Tambahan</label>
+                <td><input class="w3-input" type="text" name="tambahan" size="10"></td></td>
+            </tr>
+
+            <div class="w3-panel w3-lime">
+                <p>
+                <input type="button" value="Proses" onclick="proses()" class="w3-btn w3-aqua">
+                <input type="reset" class="w3-btn w3-yellow">
+            </div>
+        </div>
+    </div>
+</table>
+</center>
